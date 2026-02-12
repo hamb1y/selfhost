@@ -14,12 +14,22 @@ import '../main.css';
 
 			<p>I’ll get into the how soon enough, but here’s why: You constantly have monthly bills you have to pay: from photos, to cloud-storage, to streaming services. On top of that, the tech giants have the ability to steal your data and share it to governments, advertisers and data brokers (almost all of them do this extensively). The home-server can replace it, and do much-more, without monthly re-occuring bills.</p>
 
-			<p>Now, lets calculate the cost of:</p>
-
-			<figure class="chart-image scroll-reveal">
+			<p>Now, lets calculate the cost of for example, Google Drive/Photos and Streaming Services.</p>
+			<figure class="scroll-reveal chart-image">
 				<img src="/images/chart.png" alt="Cost comparison chart showing savings from self-hosting" width="1350" height="710" loading="lazy">
 				<figcaption>Cost savings comparison over 15 years</figcaption>
 			</figure>
+			
+			<p>From this figure, we can see:</p>
+			<ul>
+				<li>Streaming Total: 569674</li>
+				<li>Google Drive/Photos Total: 228762</li>
+				<li>Total: 798436</li>
+			</ul>
+
+			<p>Wow! Within 15 years of using these services it seems that the money you will have to pay these companies in total is around 5.69 lakhs for streaming services, 2.28 lakhs for Google Drive/Photos, and around 8 lakhs for both.</p>
+			
+			<p>Selfhosting is much more economical, and gives you more control, even though it may look more expensive at the start.</p>
 
 			<p>You can also use the home server for much more, like a remote development environment, or a convenient place to store your backups.</p>
 
@@ -37,6 +47,22 @@ import '../main.css';
 			<iframe width="650" height="500" frameborder="0" scrolling="yes" src="https://1drv.ms/x/c/71eb4ee9030afe20/IQTwtxkZ8puGRYoLluoSfMUtAc79QTar4GZbUstn1d-1DPo?wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&waccluster=IN4&edaebp=&edaebf=ctrl"></iframe>
 
 			<p>After using the quote calculator, please submit your finalized configuration <a href="https://bit.ly/homeserver-9b6751">here</a>.</p>
+
+			<h1>The technology behind this</h1>
+
+			<p>For the compute, we use a arm SBC. I've picked the Radxa Cubie A5E as it is octa-core, has 4GB of ram, can run a real operating system, and is hackable. To it, I've attached a microSD card as boot. However, no data is stored on this. Instead, it is simply used to bootstrap till boot using armbian then start an LXC container running Rocky Linux 10. This allows us to run whatever OS we want, and on the disk we want (external SSD), even though the Cubie is limited (it only supports Debian (armbian) 13, microSD card boot, and uBoot.)</p>
+
+			<p>To the Cubie, we use a UPS for an uninterruptible power supply. The power supply has (3) ports. One is used for the HDD(s) (they need a powered USB-Sata adapter), the other using a phone charger is the power supply for the Cubie (yes, this was the cheapest option and works well), and the last one for the router. As, no matter where you are, if your router is offline at home, your server will lose access to the local network and the internet and you will have no services :(. </p>
+
+			<p>We use open-source technologies that work well for the actual things you run. You can even set these up yourself for free (but it is difficult)! We use docker containers as they make things easier, are compatible, stateless, modular, and persistent. Here are the open-source technologies we use for each service:</p>
+			<ol>
+				<li>Backups: Duplicati <a href="https://duplicati.com/">→</a></li>
+				<li>Advanced Cloud: NextCloud <a href="https://nextcloud.com/">→</a></li>
+				<li>Basic File Server: Copyparty <a href="https://github.com/9001/copyparty/">→</a></li>
+				<li>Photos: Immich <a href="https://immich.app/">→</a></li>
+				<li>Development Environment: VSCode <a href="https://code.visualstudio.com/">→</a></li>
+				<li>Performance and Status Monitoring: Beszel <a href="https://beszel.dev">→</a></li>
+			</ol>
 		</div>
 
 		<script>
