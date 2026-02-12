@@ -1,12 +1,69 @@
 ---
-
+import '../main.css';
 ---
+
 
 <html lang="en">
 	<head>
 		<title>Why you should selfhost</title>
+		<meta charset="UTF-8">
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<div class="container">
+			<h1>Why you need a good homeserver</h1>
+
+			<p>I’ll get into the how soon enough, but here’s why: You constantly have monthly bills you have to pay: from photos, to cloud-storage, to streaming services. On top of that, the tech giants have the ability to steal your data and share it to governments, advertisers and data brokers (almost all of them do this extensively). The home-server can replace it, and do much-more, without monthly re-occuring bills.</p>
+
+			<p>Now, lets calculate the cost of:</p>
+
+			<figure class="chart-image scroll-reveal">
+				<img src="/images/chart.png" alt="Cost comparison chart showing savings from self-hosting" width="1350" height="710" loading="lazy">
+				<figcaption>Cost savings comparison over 15 years</figcaption>
+			</figure>
+
+			<p>You can also use the home server for much more, like a remote development environment, or a convenient place to store your backups.</p>
+
+			<h1>How I’ll build you a good home server</h1>
+
+			<p>This server will be accessible inside your house by all people on the same Wi-Fi network <strong>AND</strong> people outside the house if they download an app, have an internet connection, and you invite them into your Tailscale network (explained later).</p>
+
+			<p>If your power fluctuates, having an uninterruptable power supply is crucial or the server will randomly turn off, and you will have to be at your house and turn it back on.</p>
+
+			<p>The server architecture is simple: use a quad-core or higher arm SBC (single board computer) running your cloud, images, and (optionally, for extra fee) selfhosted netflix locally.</p>
+
+			<p>Here is an outline of the architecture:</p>
+
+			<p>Anyways, I can set this up for you, all the hardware, UPS, software and such for a price. You can find your price and configuration here: (you can contact me if you want an extra custom service and I will tell you whether it is possible or not)</p>
+			<iframe width="650" height="500" frameborder="0" scrolling="yes" src="https://1drv.ms/x/c/71eb4ee9030afe20/IQTwtxkZ8puGRYoLluoSfMUtAc79QTar4GZbUstn1d-1DPo?wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&waccluster=IN4&edaebp=&edaebf=ctrl"></iframe>
+
+			<p>After using the quote calculator, please submit your finalized configuration <a href="https://bit.ly/homeserver-9b6751">here</a>.</p>
+		</div>
+
+		<script>
+			// Scroll reveal animation
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('visible');
+					}
+				});
+			}, {
+				threshold: 0.1,
+				rootMargin: '0px 0px -50px 0px'
+			});
+
+			document.querySelectorAll('.scroll-reveal').forEach(el => {
+				observer.observe(el);
+			});
+
+			// Fallback: make all scroll-reveal elements visible after 1 second
+			setTimeout(() => {
+				document.querySelectorAll('.scroll-reveal').forEach(el => {
+					if (!el.classList.contains('visible')) {
+						el.classList.add('visible');
+					}
+				});
+			}, 1000);
+		</script>
 	</body>
 </html>
